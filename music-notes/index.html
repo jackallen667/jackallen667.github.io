@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Music notes quiz</title>
+
+<script>
+
+var labelName = "Treble";
+var testNote = 0;
+
+var oneNoteAgo = 100;//set to be too large so it won't interfere with the first time running of code
+var twoNotesAgo = 100;
+
+function changeType() {
+	var type = document.getElementById("testType").value;
+	labelName = type;
+	
+	document.getElementById("rangeTreble").style.display = "none";
+	document.getElementById("rangeTreble").value = "0-25";
+	
+	document.getElementById("rangeBass").style.display = "none";
+	document.getElementById("rangeBass").value = "30-55";
+
+	document.getElementById("rangeAlto").style.display = "none";
+	document.getElementById("rangeAlto").value = "57-82";
+
+	document.getElementById("rangeTenor").style.display = "none";
+	document.getElementById("rangeTenor").value = "83-108";
+
+	document.getElementById("rangeClarinet").style.display = "none";
+	document.getElementById("rangeClarinet").value = "0-24";
+
+	document.getElementById("rangeSaxophone").style.display = "none";
+	document.getElementById("rangeSaxophone").value = "4-22";
+
+	
+	document.getElementById(("range"+labelName)).style.display = "inline-block";
+	
+	newQuestion();
+}
+
+function newQuestion() {
+	
+	var rangeLimits = document.getElementById(("range"+labelName)).value;
+	const messageBox = document.getElementById("message");
+	const image = document.getElementById("notePhoto");
+	const checkButton = document.getElementById("checkBtn");
+	const nextButton = document.getElementById("nextBtn");
+
+	messageBox.innerHTML = "What is this note?";
+
+	const rangeArray = rangeLimits.split("-");
+	var numberOfImages = parseInt(rangeArray[1]) - parseInt(rangeArray[0]) + 1;
+	var offset = parseInt(rangeArray[0]);
+	
+	/*var note = previousNote;
+	while (note == previousNote) {
+		note = Math.floor(Math.random() * numberOfImages) + offset;
+	}
+	previousNote = note;*/
+	
+	var note = oneNoteAgo;
+	while ((note == oneNoteAgo) || (note == twoNotesAgo)) {
+	    note = Math.floor(Math.random() * numberOfImages) + offset;
+	}
+	twoNotesAgo = oneNoteAgo;
+	oneNoteAgo = note;
+	
+    notePhoto.src = "images/" + note + ".png";
+	
+	testNote = note;
+	
+	noteName.style.display = "inline-block";
+	checkButton.style.display = "inline-block";
+	nextButton.style.display = "none";
+}
+
+function checkNote() {
+	const allNotes = ["E", "F", "G", "A", "B", "C", "D"];
+	
+	const messageBox = document.getElementById("message");
+	const userSelector = document.getElementById("noteName");
+	const checkButton = document.getElementById("checkBtn");
+	const nextButton = document.getElementById("nextBtn");
+	
+	var userNote = userSelector.value;
+	
+	while (testNote > 6) {
+		testNote = testNote - 7;
+	}
+	
+	if (userNote == testNote) {
+		messageBox.innerHTML = "Correct!";
+	}
+	else {
+		messageBox.innerHTML = "Incorrect!<br/>Correct note was " + allNotes[testNote] + " (You selected " + allNotes[userNote] + ")";
+	}
+	
+	noteName.value = 5;
+	noteName.style.display = "none";
+	checkButton.style.display = "none";
+	nextButton.style.display = "inline-block";
+	
+}
+
+</script>
+
+<style>
+
+body {
+  font-family: Trebuchet MS, sans-serif;
+}
+
+img {
+  padding: 20px;
+  height: 120px;
+}
+
+.header {
+  background-color: lightblue;
+  text-align: center;
+  padding: 40px;
+  font-size: 36pt;
+}
+
+.sectionHeader {
+  font-size: 20px;
+}
+
+.main-text {
+  padding: 25px;
+  text-align: center;
+}
+
+.selector {
+  width: 255px;
+}
+
+.footer {
+  position: fixed;
+  bottom: 8px;
+  color: gray;
+  font-size: 7pt;
+  width: 50%;
+}
+
+.footerlink {
+  color: gray;
+}
+
+</style>
+
+</head>
+
+<body onload="newQuestion();">
+
+<div class="header">
+Music notes quiz
+</div>
+
+<div class="main-text">
+
+<noscript><br/><b class="sectionHeader" style="color: red">Please enable JavaScript!</b><br/><br/><br/></noscript>
+
+<div class="sectionHeader">Choose a note range:</div>
+<br/>
+
+<select id="testType" onchange="changeType();">
+<option value="Treble">Treble clef</option>
+<option value="Bass">Bass clef</option>
+<option value="Alto">Alto clef</option>
+<option value="Tenor">Tenor clef</option>
+<option value="Clarinet">Clarinet</option>
+<option value="Saxophone">Saxophone</option>
+</select>
+
+
+<select id="rangeTreble" onchange="newQuestion();" class="selector">
+<option value="0-25">Full supported range</option>
+<option value="6-16">Notes on stave</option>
+<option value="0-5">Lower ledger lines</option>
+<option value="17-25">Upper ledger lines</option>
+<option value="5-9">Beginner (piano)</option>
+</select>
+
+
+<select id="rangeBass" onchange="newQuestion();" class="selector" style="display: none">
+<option value="30-55">Full supported range</option>
+<option value="36-46">Notes on stave</option>
+<option value="30-35">Lower ledger lines</option>
+<option value="47-55">Upper ledger lines</option>
+<option value="40-44">Beginner (piano)</option>
+</select>
+
+<select id="rangeAlto" onchange="newQuestion();" class="selector" style="display: none">
+<option value="57-82">Full supported range</option>
+<option value="63-73">Notes on stave</option>
+<option value="57-62">Lower ledger lines</option>
+<option value="74-82">Upper ledger lines</option>
+<!--<option value="">Beginner</option>-->
+</select>
+
+<select id="rangeTenor" onchange="newQuestion();" class="selector" style="display: none">
+<option value="83-108">Full supported range</option>
+<option value="89-99">Notes on stave</option>
+<option value="83-88">Lower ledger lines</option>
+<option value="100-108">Upper ledger lines</option>
+<!--<option value="">Beginner</option>-->
+</select>
+
+<select id="rangeClarinet" onchange="newQuestion();" class="selector" style="display: none">
+<option value="0-24">Full range</option>
+<option value="0-10">Lower range (no register key)</option>
+<option value="11-18">Middle range (register key, to high B)</option>
+<option value="19-24">Top range (high C upwards)</option>
+<option value="5-9">Beginner</option>
+</select>
+
+<select id="rangeSaxophone" onchange="newQuestion();" class="selector" style="display: none">
+<option value="4-22">Full range</option>
+<option value="4-12">Lower range (no octave key)</option>
+<option value="13-22">Higher range (octave key)</option>
+<option value="9-12">Beginner</option>
+</select>
+
+<br/><br/>
+
+<div class="sectionHeader" id="message">What is this note?</div>
+
+<img id="notePhoto"/>
+
+<br/>
+
+<select id="noteName">
+<option value=5>C</option>
+<option value=6>D</option>
+<option value=0>E</option>
+<option value=1>F</option>
+<option value=2>G</option>
+<option value=3>A</option>
+<option value=4>B</option>
+</select>
+
+
+<input type="button" id="checkBtn" value="Check" onclick="checkNote();"/>
+<input type="button" id="nextBtn" value="Get a new question" onclick="newQuestion();" style="display: none"/>
+
+</div>
+
+<div class="footer" style="left: 8px">Created by Jack Allen</div>
+<div class="footer" style="right: 8px; text-align: right">Images made with <a class="footerlink" target="_blank" href="https://www.maztr.com/sheetmusiceditor">MAZTR</a></div>
+
+</body>
+
+</html>
